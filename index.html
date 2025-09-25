@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CoPS – Computerised Patrolling System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+
+    header {
+      text-align: center;
+      padding: 15px;
+      background: #001f3f;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: #001f3f;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .map {
+      margin-top: 20px;
+      height: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>COMPUTERISED PATROLLING SYSTEM (CoPS)</h1>
+    <p id="timestamp"></p>
+  </header>
+
+  <div class="container">
+    <label>Callsign</label>
+    <input type="text" placeholder="Contoh: PG123">
+
+    <label>Syif</label>
+    <input type="text" placeholder="Contoh: Pagi / Petang / Malam">
+
+    <label>Anggota Bertugas</label>
+    <input type="text" placeholder="Nama anggota">
+    <button class="btn btn-primary" style="margin-top:10px;">+ Tambah Anggota</button>
+
+    <label>Nota</label>
+    <textarea placeholder="Catatan rondaan..."></textarea>
+
+    <button class="btn btn-primary">Log Sekarang</button>
+    <button class="btn btn-danger">Reset Maklumat</button>
+
+    <div class="map">
+      <p style="text-align:center; padding-top:100px;">🗺️ Menunggu lokasi GPS ...</p>
+    </div>
+  </div>
+
+  <script>
+    // Papar masa semasa
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('timestamp').textContent =
+        now.toLocaleDateString('ms-MY') + ', ' + now.toLocaleTimeString('ms-MY');
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+  </script>
+</body>
+</html>
